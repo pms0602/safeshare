@@ -3,21 +3,27 @@ package main
 import (
 	"encoding/json"
 	"html/template"
+	"io/fs"
 	"log"
 	"net/http"
 
 	"github.com/pms0602/safeshare/internal/handler"
+	webassets "github.com/pms0602/safeshare/web"
 )
 
 func main() {
-	tmpl, err := template.ParseFiles("web/templates/index.html")
+	tmpl, err := template.ParseFS(webassets.Files, "templates/index.html")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	staticFiles, err := fs.Sub(webassets.Files, "static")
 	if err != nil {
 		log.Fatal(err)
 	}
 
 	mux := http.NewServeMux()
 
-	// 메인 웹 페이지
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -36,13 +42,11 @@ func main() {
 		}
 	})
 
-	// CSS 및 JavaScript 파일
 	mux.Handle("/static/", http.StripPrefix(
 		"/static/",
-		http.FileServer(http.Dir("web/static")),
+		http.FileServer(http.FS(staticFiles)),
 	))
 
-	// 서버 상태 확인 API
 	mux.HandleFunc("/api/health", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
 			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
@@ -57,10 +61,7 @@ func main() {
 		})
 	})
 
-	// 파일 업로드 API
 	mux.HandleFunc("/api/upload", handler.UploadHandler)
-
-	// 파일 다운로드
 	mux.HandleFunc("/download/", handler.DownloadHandler)
 
 	log.Println("SafeShare server started at http://localhost:8080")
