@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Disposition: attachment; filename="69c4af2bc819799a6d3791ee6cc1556d.txt"
+Content-Length: 18
+Content-Type: text/plain; charset=utf-8
+Last-Modified: Mon, 30 Nov 2026 09:14:54 GMT
+X-Content-Type-Options: nosniff
+Date: Mon, 30 Nov 2026 09:18:18 GMT
+
+Hello SafeShare!

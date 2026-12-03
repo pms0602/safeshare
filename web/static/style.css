@@ -1,0 +1,288 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f7fb;
+    color: #202938;
+    min-height: 100vh;
+}
+
+.header {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8ebf1;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #202938;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #5478f5;
+}
+
+.header-label {
+    font-size: 13px;
+    color: #929aaa;
+}
+
+.container {
+    width: 90%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 90px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #5478f5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    font-size: 42px;
+    line-height: 1.35;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #8992a3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.upload-card {
+    background: #ffffff;
+    border: 1px solid #e8ebf1;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 12px 40px rgba(30, 45, 80, 0.05);
+}
+
+.drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    border: 2px dashed #dce2ef;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #5478f5;
+    background: #f7f9ff;
+}
+
+.upload-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #edf1ff;
+    color: #5478f5;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.drop-zone h2 {
+    font-size: 17px;
+    margin-bottom: 9px;
+}
+
+.drop-zone p {
+    font-size: 13px;
+    color: #8992a3;
+}
+
+.file-limit {
+    margin-top: 17px;
+    font-size: 11px;
+    color: #a5adbb;
+}
+
+.selected-file {
+    margin-top: 18px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #f5f7fb;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#uploadButton {
+    width: 100%;
+    height: 50px;
+    margin-top: 20px;
+    border-radius: 9px;
+    background: #5478f5;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+#uploadButton:hover:not(:disabled) {
+    background: #3e62df;
+}
+
+#uploadButton:disabled {
+    background: #c8d0e3;
+    cursor: not-allowed;
+}
+
+.progress-area {
+    margin-top: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #edf0f6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #5478f5;
+    transition: width 0.15s;
+}
+
+.result-area {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.success-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #e7f8ef;
+    color: #20a464;
+    font-size: 27px;
+}
+
+.result-area h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.result-area p {
+    color: #8992a3;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.share-link {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.share-link input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e1e5ed;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+#copyButton {
+    padding: 0 18px;
+    background: #202938;
+    color: white;
+    border-radius: 8px;
+}
+
+#downloadLink {
+    display: inline-block;
+    color: #5478f5;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.error-message {
+    color: #e34e4e;
+    font-size: 13px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #a5adbb;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .container {
+        padding-top: 60px;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .upload-card {
+        padding: 20px;
+    }
+
+    .drop-zone {
+        min-height: 210px;
+    }
+}

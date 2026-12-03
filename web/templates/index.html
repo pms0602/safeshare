@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeShare - 간편한 파일 공유</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">SafeShare<span>.</span></a>
+        <span class="header-label">Simple File Sharing</span>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">FAST & SECURE FILE SHARING</p>
+            <h1>파일을 간편하게<br>공유하세요.</h1>
+            
+        </section>
+
+        <section class="upload-card">
+            <form id="uploadForm">
+                <label for="fileInput" class="drop-zone" id="dropZone">
+                    <div class="upload-icon">
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="48"
+        height="48"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <path d="M8 13h8"/>
+        <path d="M8 17h8"/>
+    </svg>
+</div>
+                    <h2>파일을 여기에 놓으세요</h2>
+                    <p>또는 클릭해서 파일 선택</p>
+                    <span class="file-limit">최대 10MB · TXT, PDF, PNG, JPG</span>
+                </label>
+
+                <input type="file" id="fileInput"
+                    accept=".txt,.pdf,.png,.jpg,.jpeg" hidden>
+
+                <div id="selectedFile" class="selected-file hidden"></div>
+
+                <button type="submit" id="uploadButton" disabled>
+                    파일 업로드
+                </button>
+            </form>
+
+            <div id="progressArea" class="progress-area hidden">
+                <div class="progress-info">
+                    <span>업로드 중...</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div id="resultArea" class="result-area hidden">
+                <div class="success-icon">✓</div>
+                <h2>업로드 완료!</h2>
+                <p>아래 링크를 공유해 보세요.</p>
+
+                <div class="share-link">
+                    <input type="text" id="shareLink" readonly>
+                    <button type="button" id="copyButton">복사</button>
+                </div>
+
+                <a id="downloadLink" href="#" target="_blank">
+                    파일 다운로드
+                </a>
+            </div>
+
+            <p id="errorMessage" class="error-message hidden"></p>
+        </section>
+
+        <footer>
+            <p>SafeShare · Simple and Secure File Sharing</p>
+        </footer>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
