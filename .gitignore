@@ -32,3 +32,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+.vercel
+.env*
+
+node_modules/
+upload-key.txt
+
+# Uploaded files
+data/uploads/*
+!data/uploads/.gitkeep

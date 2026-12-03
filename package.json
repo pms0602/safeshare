@@ -1,0 +1,29 @@
+{
+  "name": "safeshare",
+  "version": "1.0.0",
+  "description": "Secure file upload and sharing service built with Go",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pms0602/safeshare.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pms0602/safeshare/issues"
+  },
+  "homepage": "https://github.com/pms0602/safeshare#readme",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

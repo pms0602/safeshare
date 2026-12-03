@@ -280,3 +280,38 @@ footer {
         min-height: 210px;
     }
 }
+
+.api-key-field {
+    margin-bottom: 20px;
+}
+
+.api-key-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #202938;
+}
+
+.api-key-field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #e1e5ed;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.api-key-field input:focus {
+    border-color: #5478f5;
+    box-shadow: 0 0 0 3px rgba(84, 120, 245, 0.1);
+}
+
+.api-key-field p {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #929aaa;
+}
