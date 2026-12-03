@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/pms0602/safeshare/internal/handler"
 	webassets "github.com/pms0602/safeshare/web"
@@ -64,9 +65,15 @@ func main() {
 	mux.HandleFunc("/api/upload", handler.UploadHandler)
 	mux.HandleFunc("/download/", handler.DownloadHandler)
 
-	log.Println("SafeShare server started at http://localhost:8080")
+	port := os.Getenv("PORT")
 
-	if err := http.ListenAndServe(":8080", mux); err != nil {
+	if port == "" {
+		port = "8080"
+	}
+
+	log.Printf("SafeShare server started on port %s", port)
+
+	if err := http.ListenAndServe(":"+port, mux); err != nil {
 		log.Fatal(err)
 	}
 }
