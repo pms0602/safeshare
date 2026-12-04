@@ -63,6 +63,7 @@ func main() {
 	})
 
 	mux.HandleFunc("/api/upload", handler.UploadHandler)
+	mux.HandleFunc("/api/upload-go", handler.BlobUploadHandler)
 	mux.HandleFunc("/download/", handler.DownloadHandler)
 
 	port := os.Getenv("PORT")

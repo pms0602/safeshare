@@ -6590,7 +6590,7 @@ ${newlined}
     try {
       const blob = await upload(currentFile.name, currentFile, {
         access: "public",
-        handleUploadUrl: "/api/upload",
+        handleUploadUrl: "/api/upload-go",
         clientPayload: apiKey,
         contentType: currentFile.type,
         multipart: true,
